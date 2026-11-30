@@ -31,29 +31,29 @@
           <div class="form-section">
             <div class="section-title"><span class="section-index">A</span><h3>Your business</h3></div>
             <div class="field-grid">
-              <label class="field wide"><span>Business name</span><input id="businessName" value="Northline Studio" autocomplete="organization"></label>
-              <label class="field"><span>Email address</span><input id="businessEmail" type="email" value="hello@northline.studio" autocomplete="email"></label>
-              <label class="field"><span>Phone number</span><input id="businessPhone" value="+34 600 123 456" autocomplete="tel"></label>
-              <label class="field wide"><span>Business address</span><input id="businessAddress" value="Calle del Mar 18, Valencia, Spain" autocomplete="street-address"></label>
-              <label class="field"><span>Tax / VAT number</span><input id="businessTaxId" value="ESB12345678"></label>
-              <label class="field"><span>Website</span><input id="businessWebsite" value="northline.studio"></label>
+              <label class="field wide"><span>Business name</span><input id="businessName" value="" placeholder="Your business name" autocomplete="organization"></label>
+              <label class="field"><span>Email address</span><input id="businessEmail" type="email" value="" placeholder="name@business.com" autocomplete="email"></label>
+              <label class="field"><span>Phone number</span><input id="businessPhone" value="" placeholder="+34 000 000 000" autocomplete="tel"></label>
+              <label class="field wide"><span>Business address</span><input id="businessAddress" value="" placeholder="Street, city, country" autocomplete="street-address"></label>
+              <label class="field"><span>Tax / VAT number</span><input id="businessTaxId" value="" placeholder="Your tax number"></label>
+              <label class="field"><span>Website</span><input id="businessWebsite" value="" placeholder="yourwebsite.com"></label>
             </div>
           </div>
           <div class="form-section">
             <div class="section-title"><span class="section-index">B</span><h3>Customer</h3></div>
             <div class="field-grid">
-              <label class="field wide"><span>Customer / company name</span><input id="clientName" value="Atelier Forma SL"></label>
-              <label class="field"><span>Email address</span><input id="clientEmail" type="email" value="accounts@atelierforma.es"></label>
-              <label class="field"><span>Tax / VAT number</span><input id="clientTaxId" value="ESB87654321"></label>
-              <label class="field wide"><span>Billing address</span><input id="clientAddress" value="Av. de Aragón 42, Valencia, Spain"></label>
+              <label class="field wide"><span>Customer / company name</span><input id="clientName" value="" placeholder="Customer or company name"></label>
+              <label class="field"><span>Email address</span><input id="clientEmail" type="email" value="" placeholder="customer@example.com"></label>
+              <label class="field"><span>Tax / VAT number</span><input id="clientTaxId" value="" placeholder="Customer tax number"></label>
+              <label class="field wide"><span>Billing address</span><input id="clientAddress" value="" placeholder="Billing address"></label>
             </div>
           </div>
           <div class="form-section">
             <div class="section-title"><span class="section-index">C</span><h3>Invoice information</h3></div>
             <div class="field-grid three">
-              <label class="field"><span>Invoice number</span><input id="invoiceNumber" value="2026-001"></label>
-              <label class="field"><span>Issue date</span><input id="issueDate" type="date" value="2026-12-01"></label>
-              <label class="field"><span>Due date</span><input id="dueDate" type="date" value="2026-12-15"></label>
+              <label class="field"><span>Invoice number</span><input id="invoiceNumber" value="" placeholder="e.g. 001"></label>
+              <label class="field"><span>Issue date</span><input id="issueDate" type="date" value=""></label>
+              <label class="field"><span>Due date</span><input id="dueDate" type="date" value=""></label>
             </div>
           </div>
           <div class="form-section items-section">
@@ -64,11 +64,11 @@
           <div class="form-section totals-section">
             <div class="section-title"><span class="section-index">E</span><h3>Tax & payment</h3></div>
             <div class="adjustment-row">
-              <label class="field"><span>Tax rate (%)</span><input id="taxRate" type="number" min="0" max="100" step="0.1" value="21"></label>
-              <label class="field"><span>Discount (%)</span><input id="discountRate" type="number" min="0" max="100" step="0.1" value="0"></label>
+              <label class="field"><span>Tax rate (%)</span><input id="taxRate" type="number" min="0" max="100" step="0.1" value="" placeholder="0"></label>
+              <label class="field"><span>Discount (%)</span><input id="discountRate" type="number" min="0" max="100" step="0.1" value="" placeholder="0"></label>
               <label class="field"><span>Currency</span><select id="currency"><option value="EUR">EUR · €</option><option value="USD">USD · $</option><option value="GBP">GBP · £</option></select></label>
             </div>
-            <label class="field notes-field"><span>Notes / payment terms</span><textarea id="notes" rows="3">Thank you for working with us. Payment is due within 14 days.</textarea></label>
+            <label class="field notes-field"><span>Notes / payment terms</span><textarea id="notes" rows="3"></textarea></label>
           </div>
           <div class="editor-footer"><span>All changes are saved in this browser.</span><button class="download-button mobile-export" type="button" id="mobileDownloadBtn">↓ Export PDF</button></div>
         </section>
