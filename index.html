@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <title>Forma — Invoice studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="#" aria-label="Forma home"><span class="brand-mark">f.</span><span>forma</span></a>
+      <div class="rail-label">WORKSPACE</div>
+      <button class="rail-link active" type="button"><span class="rail-icon">▤</span><span>Invoice studio</span></button>
+      <div class="rail-bottom"><span class="status-dot"></span><span>Saved locally</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><span>WORKSPACE</span><b>/</b><strong>INVOICE STUDIO</strong></div>
+        <div class="top-actions"><span class="save-state" id="saveState">All changes saved</span><button class="quiet-button" id="resetBtn" type="button">Reset demo</button></div>
+      </header>
+      <section class="intro">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> A SMALL TOOL FOR BIGGER THINGS</div>
+          <h1>Make it official<span class="lime-dot">.</span></h1>
+          <p>Build a clear, considered invoice in a few minutes. No busywork, just the details that matter.</p>
+        </div>
+        <div class="issue-stamp"><span>DOCUMENT</span><strong>INV—<span id="stampNumber">2026—001</span></strong><small>NEW INVOICE</small></div>
+      </section>
+      <div class="workspace-grid">
+        <section class="editor-panel">
+          <div class="panel-heading"><div><span class="section-number">01</span><h2>Invoice details</h2></div><span class="panel-note">EDIT YOUR DOCUMENT</span></div>
+          <div class="form-section">
+            <div class="section-title"><span class="tiny-index">A</span><h3>Your business</h3></div>
+            <div class="field-grid">
+              <label class="field wide"><span>Business name</span><input id="businessName" value="Northline Studio" autocomplete="organization"></label>
+              <label class="field"><span>Email</span><input id="businessEmail" type="email" value="hello@northline.studio"></label>
+              <label class="field"><span>Phone</span><input id="businessPhone" value="+34 600 123 456"></label>
+              <label class="field wide"><span>Address</span><input id="businessAddress" value="Calle del Mar 18, Valencia, Spain"></label>
+              <label class="field"><span>Tax / VAT number</span><input id="businessTaxId" value="ESB12345678"></label>
+              <label class="field"><span>Website</span><input id="businessWebsite" value="northline.studio"></label>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="section-title"><span class="tiny-index">B</span><h3>Bill to</h3></div>
+            <div class="field-grid">
+              <label class="field wide"><span>Customer / company</span><input id="clientName" value="Atelier Forma SL"></label>
+              <label class="field"><span>Email</span><input id="clientEmail" type="email" value="accounts@atelierforma.es"></label>
+              <label class="field"><span>Tax / VAT number</span><input id="clientTaxId" value="ESB87654321"></label>
+              <label class="field wide"><span>Billing address</span><input id="clientAddress" value="Av. de Aragón 42, Valencia, Spain"></label>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="section-title"><span class="tiny-index">C</span><h3>Dates & reference</h3></div>
+            <div class="field-grid three">
+              <label class="field"><span>Invoice number</span><input id="invoiceNumber" value="2026-001"></label>
+              <label class="field"><span>Issue date</span><input id="issueDate" type="date" value="2026-12-01"></label>
+              <label class="field"><span>Due date</span><input id="dueDate" type="date" value="2026-12-15"></label>
+            </div>
+          </div>
+          <div class="form-section items-section">
+            <div class="items-head"><div class="section-title"><span class="tiny-index">D</span><h3>What you did</h3></div><button class="add-button" id="addItemBtn" type="button"><span>＋</span> Add item</button></div>
+            <div class="items-labels"><span>DESCRIPTION</span><span>QTY</span><span>RATE</span><span>AMOUNT</span><span></span></div>
+            <div id="itemsList"></div>
+          </div>
+          <div class="form-section totals-section">
+            <div class="section-title"><span class="tiny-index">E</span><h3>Adjustments</h3></div>
+            <div class="adjustment-row">
+              <label class="field"><span>Tax rate (%)</span><input id="taxRate" type="number" min="0" max="100" step="0.1" value="21"></label>
+              <label class="field"><span>Discount (%)</span><input id="discountRate" type="number" min="0" max="100" step="0.1" value="0"></label>
+              <label class="field"><span>Currency</span><select id="currency"><option value="EUR">EUR · €</option><option value="USD">USD · $</option><option value="GBP">GBP · £</option></select></label>
+            </div>
+            <label class="field notes-field"><span>Notes / payment terms</span><textarea id="notes" rows="3">Thank you for working with us. Payment is due within 14 days.</textarea></label>
+          </div>
+          <div class="editor-footer"><span>Changes update the preview automatically.</span><button class="download-button" id="downloadBtn" type="button"><span>↓</span> Export invoice PDF</button></div>
+        </section>
+        <aside class="preview-column">
+          <div class="preview-top"><div><span class="section-number">02</span><h2>Live preview</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+          <div class="paper-wrap">
+            <article class="invoice-paper" id="invoicePaper">
+              <div class="paper-topline"><span>INVOICE / <b id="pInvoiceNumber">2026-001</b></span><span class="paper-mark">n<span>.</span></span></div>
+              <div class="paper-title"><div><span class="paper-kicker">PAYMENT REQUEST</span><h2>Invoice<span>.</span></h2></div><div class="paper-total-label"><small>TOTAL DUE</small><strong id="pTotalHero">€ 2,238.50</strong></div></div>
+              <div class="paper-rule"></div>
+              <div class="paper-parties">
+                <div><small>FROM</small><strong id="pBusinessName">Northline Studio</strong><span id="pBusinessAddress">Calle del Mar 18, Valencia, Spain</span><span id="pBusinessEmail">hello@northline.studio</span><span id="pBusinessPhone">+34 600 123 456</span><span id="pBusinessTaxId">ESB12345678</span></div>
+                <div><small>BILL TO</small><strong id="pClientName">Atelier Forma SL</strong><span id="pClientAddress">Av. de Aragón 42, Valencia, Spain</span><span id="pClientEmail">accounts@atelierforma.es</span><span id="pClientTaxId">ESB87654321</span></div>
+              </div>
+              <div class="paper-dates"><div><small>ISSUED</small><strong id="pIssueDate">01 DEC 2026</strong></div><div><small>DUE DATE</small><strong id="pDueDate">15 DEC 2026</strong></div><div><small>REFERENCE</small><strong id="pReference">2026-001</strong></div></div>
+              <table class="paper-table"><thead><tr><th>DESCRIPTION</th><th>QTY</th><th>RATE</th><th>AMOUNT</th></tr></thead><tbody id="previewItems"></tbody></table>
+              <div class="paper-bottom">
+                <div class="paper-note"><small>NOTE</small><p id="pNotes">Thank you for working with us. Payment is due within 14 days.</p></div>
+                <div class="paper-calcs"><div><span>Subtotal</span><strong id="pSubtotal">€ 1,850.00</strong></div><div><span>Discount</span><strong id="pDiscount">− € 0.00</strong></div><div><span>Tax (<b id="pTaxRate">21</b>%)</span><strong id="pTax">€ 388.50</strong></div><div class="grand-total"><span>Total due</span><strong id="pTotal">€ 2,238.50</strong></div></div>
+              </div>
+              <div class="paper-footer"><span id="pFooterBusiness">NORTHLINE STUDIO</span><span>THANK YOU FOR YOUR BUSINESS ↗</span></div>
+            </article>
+          </div>
+          <div class="preview-caption"><span>YOUR DOCUMENT, AS IT WILL APPEAR</span><span> A4 · PORTRAIT</span></div>
+          <div class="tip-card"><span class="tip-mark">✳</span><p><strong>A little tip</strong> Keep descriptions clear and specific. It makes invoices easier to understand and quicker to pay.</p></div>
+        </aside>
+      </div>
+      <footer class="app-footer"><span>FORMA <b>INVOICE STUDIO</b></span><span>MADE FOR THE WORK BEHIND THE WORK.</span><span>CONCEPT PROJECT · 2026</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
