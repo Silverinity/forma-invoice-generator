@@ -1,13 +1,12 @@
 const $ = (id) => document.getElementById(id);
 const fields = ['businessName','businessEmail','businessPhone','businessAddress','businessTaxId','businessWebsite','clientName','clientEmail','clientTaxId','clientAddress','invoiceNumber','issueDate','dueDate','taxRate','discountRate','currency','notes'];
 let items = [
-  { description: 'Brand identity design', qty: 1, rate: 1250 },
-  { description: 'Website design & build', qty: 1, rate: 600 }
+  { description: '', qty: 1, rate: 0 }
 ];
 let toastTimer;
 const currencySymbols = { EUR: '€', USD: '$', GBP: '£' };
 const money = (amount) => `${currencySymbols[$('currency').value] || '€'} ${Number(amount || 0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
-const safe = (value) => String(value ?? '').trim() || '—';
+const safe = (value, placeholder = '—') => String(value ?? '').trim() || placeholder;
 const dateLabel = (value) => {
   if (!value) return '—';
   const [y,m,d] = value.split('-').map(Number);
@@ -40,7 +39,8 @@ function updatePreview() {
     pClientName:'clientName',pClientAddress:'clientAddress',pClientEmail:'clientEmail',pClientTaxId:'clientTaxId',
     pReference:'invoiceNumber',pNotes:'notes'
   };
-  Object.entries(map).forEach(([target,source])=>$(target).textContent=safe($(source).value));
+  const previewPlaceholders={pInvoiceNumber:'INV-0001',pBusinessName:'Your business name',pBusinessAddress:'Business address',pBusinessEmail:'Email address',pBusinessPhone:'Phone number',pBusinessTaxId:'Tax / VAT number',pClientName:'Customer name',pClientAddress:'Billing address',pClientEmail:'Customer email',pClientTaxId:'Tax / VAT number',pReference:'INV-0001',pNotes:'Add a note or payment terms'};
+  Object.entries(map).forEach(([target,source])=>$(target).textContent=safe($(source).value,previewPlaceholders[target]));
   $('pIssueDate').textContent=dateLabel($('issueDate').value);
   $('pDueDate').textContent=dateLabel($('dueDate').value);
   $('pSubtotal').textContent=money(subtotal);
@@ -51,7 +51,7 @@ function updatePreview() {
   $('pTotalHero').textContent=money(total);
   $('pFooterBusiness').textContent=safe($('businessName').value).toUpperCase();
   $('stampNumber').textContent=$('invoiceNumber').value || 'DRAFT';
-  $('previewItems').innerHTML = items.map(item=>`<tr><td>${escapeHtml(safe(item.description))}</td><td>${Number(item.qty)||0}</td><td>${money(item.rate)}</td><td>${money((Number(item.qty)||0)*(Number(item.rate)||0))}</td></tr>`).join('');
+  $('previewItems').innerHTML = items.map(item=>`<tr><td>${escapeHtml(safe(item.description,'Add a description'))}</td><td>${Number(item.qty)||0}</td><td>${money(item.rate)}</td><td>${money((Number(item.qty)||0)*(Number(item.rate)||0))}</td></tr>`).join('');
   $('itemsList').querySelectorAll('.item-row').forEach((row,index)=>{const amount=row.querySelector('.item-amount');if(amount)amount.textContent=money((Number(items[index].qty)||0)*(Number(items[index].rate)||0));});
   $('saveState').textContent='Changes saved in this browser';
   localStorage.setItem('forma-invoice-draft',JSON.stringify({fields:Object.fromEntries(fields.map(id=>[id,$(id).value])),items}));
