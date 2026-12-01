@@ -1,23 +1,27 @@
-# Forma — Invoice Studio
+# Forma — Invoice builder
 
-A browser-based invoice generator concept built as a standalone project.
+Forma is a small invoice builder that runs in your browser. Add your business and customer details, list the work, set tax or a discount, then print the invoice or save it as a PDF.
 
 ## Run locally
-Open `index.html` in a modern browser. No build step or dependencies are required.
 
-## Features
-- Editable business and customer details
+Open `index.html` in a browser. There is no build step or installation.
+
+## What it includes
+
+- Business and customer details
 - Multiple invoice line items
 - Automatic subtotal, discount, tax and total calculations
-- EUR, USD and GBP currency display
-- Issue date, due date and invoice reference
-- Live A4 invoice preview
-- Print dialog with **Save as PDF** support
-- Draft autosave in browser local storage
-- Responsive editor and preview layout
+- EUR, USD and GBP
+- Invoice number, issue date and due date
+- Live A4 preview
+- Print dialog with **Save as PDF**
+- Draft autosave in the current browser
+- Layouts for desktop and mobile
 
-## Notes
-This is a front-end demonstration. Draft data stays in the current browser and is not uploaded to a server. Tax rates and invoice content are user-entered; the tool does not determine legal tax obligations or guarantee compliance with local invoicing rules. Check applicable requirements before using generated invoices commercially.
+## A note about saved drafts and tax
 
-## Deploy
-Upload the contents of this folder to a new GitHub repository and enable GitHub Pages from the `main` branch, root folder.
+Drafts are saved in this browser on this device. They are not sent to a server. You enter the tax rate yourself; Forma does not check local tax rules or confirm that an invoice meets legal requirements. Check the rules that apply to your business before sending an invoice.
+
+## Publish with GitHub Pages
+
+Upload the project files to a GitHub repository, then enable GitHub Pages from the `main` branch and the root folder.
