@@ -68,11 +68,11 @@ $('itemsList').addEventListener('click',event=>{
   if(items.length===1){showToast('Keep at least one line item.');return;}
   items.splice(Number(button.dataset.remove),1);renderRows();
 });
-$('addItemBtn').addEventListener('click',()=>{items.push({description:'New service or product',qty:1,rate:0});renderRows();const inputs=$('itemsList').querySelectorAll('input');inputs[inputs.length-4]?.focus();});
+$('addItemBtn').addEventListener('click',()=>{items.push({description:'',qty:1,rate:0});renderRows();const inputs=$('itemsList').querySelectorAll('input');inputs[inputs.length-4]?.focus();});
 fields.forEach(id=>$(id).addEventListener('input',updatePreview));
 $('downloadBtn').addEventListener('click',()=>{window.print();showToast('Choose “Save as PDF” in the print window.');});
 $('resetBtn').addEventListener('click',()=>{
-  if(!confirm('Reset the invoice to the example data?'))return;
+  if(!confirm('Clear this invoice and remove the saved draft?'))return;
   localStorage.removeItem('forma-invoice-draft'); location.reload();
 });
 function restoreDraft(){
